@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvtoSat - Maşın satışı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="ust-hisse">
+        <div class="qutu ust-ic">
+            <a href="#" class="loqo">AvtoSat</a>
+            <nav class="menyu">
+                <a href="#masinlar">Avtomobillər</a>
+                <a href="#haqqimizda">Haqqımızda</a>
+                <a href="#elaqe">Əlaqə</a>
+            </nav>
+            <button type="button" class="sebet-duyme" id="sebetAc">
+                Səbət (<span id="sayqac">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <main class="qutu">
+        <section class="slayder">
+            <img id="slaydSekil" src="sekiller/bmw.jpg" alt="BMW 320i">
+            <div class="slayd-yazi">
+                <h1 id="slaydBasliq">BMW 320i</h1>
+                <p id="slaydMelumat">2019 | 2.0L | 34 500 AZN</p>
+            </div>
+            <button type="button" class="slayd-btn geri" id="geri">&#10094;</button>
+            <button type="button" class="slayd-btn ireli" id="ireli">&#10095;</button>
+            <div class="noqteler" id="noqteler"></div>
+        </section>
+
+        <section id="masinlar" class="masinlar-hisse">
+            <div class="basliq-setir">
+                <h2>Satışda olan maşınlar</h2>
+                <div class="filtr-qutu">
+                    <input type="text" id="axtaris" placeholder="Model axtar...">
+                    <select id="markaSec">
+                        <option value="hamisi">Bütün markalar</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Mercedes">Mercedes</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Hyundai">Hyundai</option>
+                        <option value="Kia">Kia</option>
+                        <option value="Audi">Audi</option>
+                    </select>
+                    <select id="siralama">
+                        <option value="standart">Sıralama</option>
+                        <option value="ucuz">Ucuzdan bahaya</option>
+                        <option value="baha">Bahadan ucuza</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="kartlar" id="masinSiyahi"></div>
+        </section>
+
+        <section id="haqqimizda" class="haqqimizda">
+            <h2>Haqqımızda</h2>
+            <p>AvtoSat 2021-ci ildən etibarən Bakıda minik avtomobillərinin satışını həyata keçirir. Kataloqdakı bütün avtomobillər texniki yoxlamadan sonra satışa çıxarılır.</p>
+        </section>
+    </main>
+
+    <footer id="elaqe" class="alt-hisse">
+        <div class="qutu alt-ic">
+            <p>Bakı şəhəri, Babək prospekti 42</p>
+            <p>Tel: +994 50 123 45 67 | info@avtosat.az</p>
+            <p>&copy; 2026 AvtoSat</p>
+        </div>
+    </footer>
+
+    <div class="modal-arxa" id="baxModal">
+        <div class="modal-qutu">
+            <div class="modal-basliq">
+                <h3>Avtomobil haqqında</h3>
+                <button type="button" class="bagla-btn" id="baxBagla">&times;</button>
+            </div>
+            <img id="baxSekil" class="bax-sekil" src="sekiller/bmw.jpg" alt="Avtomobil şəkli">
+            <h4 id="baxBasliq"></h4>
+            <ul id="baxSiyahi" class="bax-siyahi"></ul>
+            <div class="bax-alt">
+                <span id="baxQiymet" class="bax-qiymet"></span>
+                <button type="button" class="elave-et" id="baxSebetBtn">Səbətə əlavə et</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-arxa" id="sebetModal">
+        <div class="modal-qutu">
+            <div class="modal-basliq">
+                <h3>Səbət</h3>
+                <button type="button" class="bagla-btn" id="sebetBagla">&times;</button>
+            </div>
+            <div id="sebetSiyahi"></div>
+            <div class="cemi-setir">
+                <span>Cəmi:</span>
+                <strong id="cemiQiymet">0 AZN</strong>
+            </div>
+            <form id="sifarisForm" class="sifaris-form">
+                <input type="text" id="adInput" placeholder="Adınız və soyadınız">
+                <input type="tel" id="telInput" placeholder="Telefon nömrəniz">
+                <div class="form-duymeler">
+                    <button type="button" class="temizle-btn" id="temizleBtn">Səbəti təmizlə</button>
+                    <button type="submit" class="sifaris-btn">Sifariş ver</button>
+                </div>
+                <p id="mesaj" class="mesaj"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="bildiris" class="bildiris"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
